@@ -1,0 +1,59 @@
+{
+  "bundle": {
+    "file": "bundle.tar",
+    "sha256": "f5b8dbdd107ad68eab518e852c3ab8ce99cfdbbb61d6c8fc0ab55e8e44449a3f"
+  },
+  "commit": "eb0c1843ebe58d293c1cab96c770f5a9cecb2aee",
+  "dependencies": {
+    "ziran/host": {
+      "commit": "7d9cd1f37d4a03917ab46020bd0653f01ced53ca",
+      "source": "sibling:host"
+    }
+  },
+  "dirty": false,
+  "entries": {
+    "index": {
+      "api": {
+        "entry": -1,
+        "functions": 2,
+        "modules": [
+          {
+            "exports": [
+              {
+                "name": "scrollBy",
+                "type": "(arg0: number) => boolean"
+              }
+            ],
+            "id": "index.ts"
+          }
+        ],
+        "services": [
+          "scroll"
+        ],
+        "view": -1
+      },
+      "file": "index.zx",
+      "interface": "index.zx.d.ts",
+      "interface_sha256": "1fd076670c6e0d2844b091d62db989e39c064d95dd41eb07df6b4726bd10b69e",
+      "kind": "library",
+      "sha256": "f396fdd3faebeea4f579bc342b5b16b3f1adf4ab7242e367dd2fe57aa08d13c7",
+      "source": "index.ts"
+    }
+  },
+  "format": 1,
+  "hosts": {
+    "files": {
+      "host.c": "f2e6cdbf1a9cd5d6b01d756c389f986f1dbe2446a79a5aa10fce522d65da7821",
+      "service.json": "dd27ed7e84e87a26e0510f19ff34e2701033969ab71f750ec2fe1d947883d984",
+      "web.ts": "df62f516c73d07a456f7731002e4590e39a3ad4b016415f81c19c75181806a2d"
+    },
+    "service": "service.json"
+  },
+  "name": "ziran/scroll",
+  "toolchain": {
+    "commit": "729d38c37d32d2508a46aa01551d04629ce0c31f",
+    "compiler_sha256": "9e5a987985393a644c3b7581817c11b4aa3708e283c6c0fe6d95170ae169230a",
+    "repository": "ziran/tao",
+    "ziran_sha256": "840363c61122ea2f83415205eb6d8d645bb4adc4c9b4e738528b6a0136156308"
+  }
+}
