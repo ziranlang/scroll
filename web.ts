@@ -3,8 +3,20 @@ export function prepare() {
   return {
     call(request: string) {
       let pixels: unknown;
+      let element: HTMLElement | undefined;
       try {
         pixels = JSON.parse(request);
+        if (Array.isArray(pixels) && pixels.length === 2) {
+          const [id, amount] = pixels;
+          if (typeof id !== "string" || !id) {
+            return "false";
+          }
+          element = document.getElementById(id) ?? undefined;
+          if (!element) {
+            return "false";
+          }
+          pixels = amount;
+        }
       } catch {
         return "false";
       }
@@ -16,7 +28,7 @@ export function prepare() {
       ) {
         return "false";
       }
-      window.scrollBy({ top: pixels, behavior: "instant" });
+      (element ?? window).scrollBy({ top: pixels, behavior: "instant" });
       return "true";
     },
     dispose() {}

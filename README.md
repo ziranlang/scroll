@@ -7,6 +7,9 @@ The native host clamps its document offset; the browser uses immediate window
 scrolling. Call it during a UI event or frame callback so the host refreshes
 after dispatch, without a nested native render.
 
+Pass an element ID as the optional second argument to scroll that element
+instead: `scrollBy(pixels, "habit-drop-list")`. Missing elements return false.
+
 Importing this module selects the `scroll` host service on native,
 Android and web. Native and Android providers require an application view.
 Programs that do not import it carry no scrolling provider or UI dependency.
