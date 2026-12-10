@@ -1,4 +1,4 @@
-// Optional browser UI provider; no guest or core dependency on the DOM.
+// Browser UI provider; no guest or core dependency on the DOM.
 export function prepare() {
   return {
     call(request: string) {

@@ -7,6 +7,6 @@ The native host clamps its document offset; the browser uses immediate window
 scrolling. Call it during a UI event or frame callback so the host refreshes
 after dispatch, without a nested native render.
 
-Importing this module selects the optional `scroll` host service on native,
+Importing this module selects the `scroll` host service on native,
 Android and web. Native and Android providers require an application view.
 Programs that do not import it carry no scrolling provider or UI dependency.
