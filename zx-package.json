@@ -1,7 +1,7 @@
 {
   "format": 1,
   "name": "ziran/scroll",
-  "description": "Generic Tao scroll module for portable ZX applications.",
+  "description": "Scroll the app's page from code.",
   "entries": {
     "index": {
       "source": "index.ts",
