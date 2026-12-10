@@ -1,4 +1,4 @@
-import { service } from "ziran/host";
+import { service } from "ziran";
 
 const scroll = service("scroll");
 // Immediate integer-pixel scroll request; rendering stays in the UI event loop.
