@@ -1,0 +1,6 @@
+{
+  "register": "zx_scroll_register",
+  "sources": [
+    "native.c"
+  ]
+}

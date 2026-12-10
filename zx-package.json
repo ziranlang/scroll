@@ -15,6 +15,7 @@
     "service": "service.json",
     "include": [
       "host.c"
-    ]
+    ],
+    "native": "native.json"
   }
 }
