@@ -10,6 +10,6 @@ after dispatch, without a nested native render.
 Pass an element ID as the optional second argument to scroll that element
 instead: `scrollBy(pixels, "habit-drop-list")`. Missing elements return false.
 
-Importing this module selects the `scroll` host service on native,
+The portable C99 client calls the `scroll` host service on native,
 Android and web. Native and Android providers require an application view.
 Programs that do not import it carry no scrolling provider or UI dependency.
