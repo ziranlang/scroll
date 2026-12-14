@@ -1,6 +1,7 @@
 {
   "format": 1,
   "name": "ziran/scroll",
+  "license": "BSD-3-Clause",
   "description": "Scroll the app's page from code.",
   "entries": {
     "index": {
@@ -17,5 +18,6 @@
       "host.c"
     ],
     "link_service": true
-  }
+  },
+  "assets": ["LICENSE"]
 }
