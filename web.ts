@@ -1,3 +1,6 @@
+const whole = (value: unknown): value is number =>
+  Number.isInteger(value) && Math.abs(value as number) <= 2147483647;
+
 // Browser UI provider; no guest or core dependency on the DOM.
 export function prepare() {
   return {
@@ -6,6 +9,19 @@ export function prepare() {
       let element: HTMLElement | undefined;
       try {
         pixels = JSON.parse(request);
+        if (Array.isArray(pixels) && pixels.length === 3) {
+          const [id, left, top] = pixels;
+          const target = typeof id === "string" && document.getElementById(id);
+          if (!target || ![left, top].every((side) => side === null || whole(side))) {
+            return "false";
+          }
+          target.scrollTo({
+            left: left ?? undefined,
+            top: top ?? undefined,
+            behavior: "instant"
+          });
+          return "true";
+        }
         if (Array.isArray(pixels) && pixels.length === 2) {
           const [id, amount] = pixels;
           if (typeof id !== "string" || !id) {

@@ -1,6 +1,11 @@
-import { scroll_by } from "./client.c";
+import { scroll_by, scroll_to } from "./client.c";
 
 // Immediate integer-pixel scroll request; rendering stays in the UI event loop.
 export function scrollBy(pixels: number, element?: string): boolean {
   return scroll_by(pixels, element) as boolean;
+}
+
+// Moves an element's contents to a place; null leaves that axis where it is.
+export function scrollTo(element: string, x: number | null, y: number | null): boolean {
+  return scroll_to(element, x, y) as boolean;
 }

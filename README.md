@@ -10,6 +10,9 @@ after dispatch, without a nested native render.
 Pass an element ID as the optional second argument to scroll that element
 instead: `scrollBy(pixels, "habit-drop-list")`. Missing elements return false.
 
+`scrollTo("photo-row", x, y)` moves an element's contents to a place on either
+axis. `null` leaves an axis where it is; the host keeps the place within its limits.
+
 The portable C99 client calls the `scroll` host service on native,
 Android and web. Native and Android providers require an application view.
 Programs that do not import it carry no scrolling provider or UI dependency.

@@ -1,12 +1,21 @@
 #include <math.h>
 #include <ziran_value.h>
 
-zx_value scroll_by(zx_value pixels, zx_value element) {
-  if (!zxv_is_number(pixels)) {
-    return zxv_boolean(0);
+static int whole_pixels(zx_value value) {
+  if (!zxv_is_number(value)) {
+    return 0;
   }
-  double amount = zxv_as_number(pixels);
-  if (!(amount >= -2147483648.0 && amount <= 2147483647.0) || floor(amount) != amount) {
+  double amount = zxv_as_number(value);
+  return amount >= -2147483648.0 && amount <= 2147483647.0 && floor(amount) == amount;
+}
+
+static zx_value ask(zx_value request) {
+  zx_value accepted = zxv_call1(zxv_service("scroll"), request);
+  return zxv_boolean(zxv_equal(accepted, zxv_string("true")));
+}
+
+zx_value scroll_by(zx_value pixels, zx_value element) {
+  if (!whole_pixels(pixels)) {
     return zxv_boolean(0);
   }
 
@@ -22,6 +31,18 @@ zx_value scroll_by(zx_value pixels, zx_value element) {
     zxv_set(fields, zxv_number(1), pixels);
     request = zxv_json_stringify(fields);
   }
-  zx_value accepted = zxv_call1(zxv_service("scroll"), request);
-  return zxv_boolean(zxv_equal(accepted, zxv_string("true")));
+  return ask(request);
+}
+
+zx_value scroll_to(zx_value element, zx_value x, zx_value y) {
+  if (!zxv_is_string(element) || zxv_length(element) == 0 ||
+      !(zxv_equal(x, zxv_null()) || whole_pixels(x)) ||
+      !(zxv_equal(y, zxv_null()) || whole_pixels(y))) {
+    return zxv_boolean(0);
+  }
+  zx_value fields = zxv_array();
+  zxv_set(fields, zxv_number(0), element);
+  zxv_set(fields, zxv_number(1), x);
+  zxv_set(fields, zxv_number(2), y);
+  return ask(zxv_json_stringify(fields));
 }

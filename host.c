@@ -9,12 +9,41 @@
 #include <limits.h>
 #include <stdlib.h>
 
+static int whole_pixels(ZxValue value) {
+  return value.type == ZX_NUMBER && isfinite(value.number) && value.number >= INT_MIN &&
+         value.number <= INT_MAX && floor(value.number) == value.number;
+}
+
+/* [element, x, y], where null leaves an axis alone. */
+static int scroll_to(ZxRuntime *r, const ZxValue *fields) {
+  int place[2];
+  const int *axes[2] = {NULL, NULL};
+  if (fields[0].type != ZX_STRING || !fields[0].heap->length) {
+    return 0;
+  }
+  for (int i = 0; i < 2; i++) {
+    if (whole_pixels(fields[i + 1])) {
+      place[i] = (int)fields[i + 1].number;
+      axes[i] = &place[i];
+    } else if (fields[i + 1].type != ZX_NULL) {
+      return 0;
+    }
+  }
+  char *name = zx_to_utf8(r, fields[0]);
+  int accepted = zx_ui_scroll_element_to(r, name, axes[0], axes[1]);
+  free(name);
+  return accepted;
+}
+
 static ZxValue scroll(ZxRuntime *r, void *state, ZxValue request) {
   (void)state;
   /* A malformed request reads as no value and never scrolls. */
   ZiranJsonHostResult parsed = ziran_json_host_read(r, request);
   ZxValue value = parsed.value;
   ZxValue id = zx_void();
+  if (!parsed.error && value.type == ZX_ARRAY && value.heap->length == 3) {
+    return zx_utf8(r, scroll_to(r, value.heap->items) ? "true" : "false");
+  }
   if (!parsed.error && value.type == ZX_ARRAY && value.heap->length == 2) {
     id = value.heap->items[0];
     value = value.heap->items[1];
@@ -22,9 +51,7 @@ static ZxValue scroll(ZxRuntime *r, void *state, ZxValue request) {
       return zx_utf8(r, "false");
     }
   }
-  int valid = !parsed.error && value.type == ZX_NUMBER && isfinite(value.number) &&
-              value.number >= INT_MIN && value.number <= INT_MAX &&
-              floor(value.number) == value.number;
+  int valid = !parsed.error && whole_pixels(value);
   int accepted = 0;
   if (valid && id.type == ZX_STRING) {
     char *name = zx_to_utf8(r, id);
