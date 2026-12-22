@@ -1,4 +1,8 @@
+#ifdef __EMSCRIPTEN__
+#include "platform/web/service.h"
+#else
 #include "../host/services.h"
+#endif
 #include "../json/host.h"
 #include "zx/ui.h"
 #include <math.h>
@@ -34,5 +38,10 @@ static ZxValue scroll(ZxRuntime *r, void *state, ZxValue request) {
 
 void zx_scroll_prepare(ZxRuntime *r, void *platform) {
   (void)platform;
+#ifdef __EMSCRIPTEN__
+  (void)r;
+  zx_web_register_value_service("scroll", scroll, NULL, NULL);
+#else
   zx_register_service(r, "scroll", scroll, NULL, NULL);
+#endif
 }

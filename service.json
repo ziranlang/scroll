@@ -3,5 +3,6 @@
   "prepare": "zx_scroll_prepare",
   "native": {"sources": ["host.c"]},
   "android": {"sources": ["host.c"]},
-  "web": "web.ts"
+  "web": "web.ts",
+  "webExecutor": {"register": "zx_scroll_prepare", "sources": ["host.c"]}
 }

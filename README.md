@@ -3,8 +3,8 @@
 `scrollBy(pixels)` requests an immediate signed 32-bit integer-pixel scroll of
 the application document. It returns false for invalid input or an unavailable
 UI host, and true when the host accepts the request, including at a scroll limit.
-The native host clamps its document offset; the browser uses immediate window
-scrolling. Call it during a UI event or frame callback so the host refreshes
+The host clamps its document offset; a page without a Ziran view uses immediate
+window scrolling. Call it during a UI event or frame callback so the host refreshes
 after dispatch, without a nested native render.
 
 Pass an element ID as the optional second argument to scroll that element

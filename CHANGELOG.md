@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Scroll the Ziran view in the browser too, by element or page.
 - Read and write service JSON with the raw `ziran/json` host codec instead of
   the runner's JavaScript `JSON`. Malformed requests fail as before; a reply
   value with no JSON form is now a named error rather than silently omitted.
