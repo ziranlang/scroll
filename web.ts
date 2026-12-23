@@ -9,8 +9,8 @@ export function prepare() {
       let element: HTMLElement | undefined;
       try {
         pixels = JSON.parse(request);
-        if (Array.isArray(pixels) && pixels.length === 3) {
-          const [id, left, top] = pixels;
+        if (Array.isArray(pixels) && (pixels.length === 3 || pixels.length === 4)) {
+          const [id, left, top, gliding] = pixels;
           const target = typeof id === "string" && document.getElementById(id);
           if (!target || ![left, top].every((side) => side === null || whole(side))) {
             return "false";
@@ -18,7 +18,7 @@ export function prepare() {
           target.scrollTo({
             left: left ?? undefined,
             top: top ?? undefined,
-            behavior: "instant"
+            behavior: gliding ? "smooth" : "instant"
           });
           return "true";
         }

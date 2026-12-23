@@ -34,7 +34,7 @@ zx_value scroll_by(zx_value pixels, zx_value element) {
   return ask(request);
 }
 
-zx_value scroll_to(zx_value element, zx_value x, zx_value y) {
+static zx_value go(zx_value element, zx_value x, zx_value y, int gliding) {
   if (!zxv_is_string(element) || zxv_length(element) == 0 ||
       !(zxv_equal(x, zxv_null()) || whole_pixels(x)) ||
       !(zxv_equal(y, zxv_null()) || whole_pixels(y))) {
@@ -44,5 +44,16 @@ zx_value scroll_to(zx_value element, zx_value x, zx_value y) {
   zxv_set(fields, zxv_number(0), element);
   zxv_set(fields, zxv_number(1), x);
   zxv_set(fields, zxv_number(2), y);
+  if (gliding) {
+    zxv_set(fields, zxv_number(3), zxv_boolean(1));
+  }
   return ask(zxv_json_stringify(fields));
+}
+
+zx_value scroll_to(zx_value element, zx_value x, zx_value y) {
+  return go(element, x, y, 0);
+}
+
+zx_value glide_to(zx_value element, zx_value x, zx_value y) {
+  return go(element, x, y, 1);
 }

@@ -15,7 +15,7 @@ static int whole_pixels(ZxValue value) {
 }
 
 /* [element, x, y], where null leaves an axis alone. */
-static int scroll_to(ZxRuntime *r, const ZxValue *fields) {
+static int scroll_to(ZxRuntime *r, const ZxValue *fields, int gliding) {
   int place[2];
   const int *axes[2] = {NULL, NULL};
   if (fields[0].type != ZX_STRING || !fields[0].heap->length) {
@@ -30,7 +30,8 @@ static int scroll_to(ZxRuntime *r, const ZxValue *fields) {
     }
   }
   char *name = zx_to_utf8(r, fields[0]);
-  int accepted = zx_ui_scroll_element_to(r, name, axes[0], axes[1]);
+  int accepted = gliding ? zx_ui_scroll_element_glide(r, name, axes[0], axes[1])
+                         : zx_ui_scroll_element_to(r, name, axes[0], axes[1]);
   free(name);
   return accepted;
 }
@@ -41,8 +42,11 @@ static ZxValue scroll(ZxRuntime *r, void *state, ZxValue request) {
   ZiranJsonHostResult parsed = ziran_json_host_read(r, request);
   ZxValue value = parsed.value;
   ZxValue id = zx_void();
-  if (!parsed.error && value.type == ZX_ARRAY && value.heap->length == 3) {
-    return zx_utf8(r, scroll_to(r, value.heap->items) ? "true" : "false");
+  if (!parsed.error && value.type == ZX_ARRAY &&
+      (value.heap->length == 3 || value.heap->length == 4)) {
+    const ZxValue *fields = value.heap->items;
+    int gliding = value.heap->length == 4 && zx_truth(fields[3]);
+    return zx_utf8(r, scroll_to(r, fields, gliding) ? "true" : "false");
   }
   if (!parsed.error && value.type == ZX_ARRAY && value.heap->length == 2) {
     id = value.heap->items[0];
