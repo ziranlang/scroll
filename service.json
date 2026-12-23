@@ -2,6 +2,7 @@
   "ui": true,
   "prepare": "zx_scroll_prepare",
   "native": {"sources": ["host.c"]},
+  "windows": {"sources": ["host.c"]},
   "android": {"sources": ["host.c"]},
   "web": "web.ts",
   "webExecutor": {"register": "zx_scroll_prepare", "sources": ["host.c"]}
